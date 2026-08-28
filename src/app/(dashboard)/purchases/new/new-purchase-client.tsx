@@ -75,14 +75,14 @@ export function NewPurchaseClient({ products, suppliers }: { products: ProductRo
   return (
     <div className="space-y-6 max-w-3xl">
       <div>
-        <Link href="/purchases" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-800 mb-2">
+        <Link href="/purchases" className="inline-flex items-center gap-1 text-sm text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 mb-2">
           <ArrowLeft size={14} /> Back to Purchases
         </Link>
-        <h1 className="text-xl font-semibold text-slate-900">New Purchase</h1>
+        <h1 className="text-xl font-semibold text-slate-900 dark:text-white">New Purchase</h1>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="bg-white border border-slate-200 rounded-xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-medium mb-1">Supplier</label>
             <select value={supplierId} onChange={(e) => setSupplierId(e.target.value)} className="input">
@@ -98,10 +98,10 @@ export function NewPurchaseClient({ products, suppliers }: { products: ProductRo
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-6">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-medium text-slate-900">Items</h2>
-            <button type="button" onClick={addItem} className="flex items-center gap-1 text-sm text-amber-600 font-medium hover:underline">
+            <h2 className="font-medium text-slate-900 dark:text-white">Items</h2>
+            <button type="button" onClick={addItem} className="flex items-center gap-1 text-sm text-amber-600 dark:text-amber-400 font-medium hover:underline">
               <Plus size={14} /> Add item
             </button>
           </div>
@@ -138,10 +138,10 @@ export function NewPurchaseClient({ products, suppliers }: { products: ProductRo
                     value={item.unit_cost}
                     onChange={(e) => updateItem(idx, { unit_cost: e.target.value })}
                   />
-                  <div className="col-span-1 text-xs text-slate-500 pt-2.5 text-right">
+                  <div className="col-span-1 text-xs text-slate-500 dark:text-slate-400 pt-2.5 text-right">
                     {product ? formatCurrency((Number(item.quantity) || 0) * (Number(item.unit_cost) || 0)) : ""}
                   </div>
-                  <button type="button" onClick={() => removeItem(idx)} className="col-span-1 text-slate-400 hover:text-red-600 pt-2">
+                  <button type="button" onClick={() => removeItem(idx)} className="col-span-1 text-slate-400 dark:text-slate-500 hover:text-red-600 dark:hover:text-red-400 pt-2">
                     <Trash2 size={16} />
                   </button>
                 </div>
@@ -149,8 +149,8 @@ export function NewPurchaseClient({ products, suppliers }: { products: ProductRo
             })}
           </div>
 
-          <div className="flex justify-end mt-4 pt-4 border-t border-slate-100">
-            <div className="text-sm font-semibold text-slate-900">Total: {formatCurrency(total)}</div>
+          <div className="flex justify-end mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div className="text-sm font-semibold text-slate-900 dark:text-white">Total: {formatCurrency(total)}</div>
           </div>
         </div>
 

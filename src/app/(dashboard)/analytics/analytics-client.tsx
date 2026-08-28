@@ -233,28 +233,28 @@ export function AnalyticsClient({
     const list: { icon: React.ReactNode; text: string }[] = [];
     if (revenueChangePct !== null) {
       list.push({
-        icon: revenueChangePct >= 0 ? <TrendingUp size={16} className="text-green-600" /> : <TrendingDown size={16} className="text-red-600" />,
+        icon: revenueChangePct >= 0 ? <TrendingUp size={16} className="text-green-600 dark:text-green-400" /> : <TrendingDown size={16} className="text-red-600 dark:text-red-400" />,
         text: `Revenue ${revenueChangePct >= 0 ? "increased" : "decreased"} ${Math.abs(revenueChangePct).toFixed(1)}% compared with the previous period.`,
       });
     }
     if (topSelling[0]) {
-      list.push({ icon: <Award size={16} className="text-amber-600" />, text: `${topSelling[0].name} is your best-selling product with ${formatNumber(topSelling[0].units)} units sold.` });
+      list.push({ icon: <Award size={16} className="text-amber-600 dark:text-amber-400" />, text: `${topSelling[0].name} is your best-selling product with ${formatNumber(topSelling[0].units)} units sold.` });
     }
     const bestMargin = [...productAgg].sort((a, b) => b.margin - a.margin)[0];
     if (bestMargin) {
-      list.push({ icon: <Percent size={16} className="text-amber-600" />, text: `${bestMargin.name} generated the highest profit margin at ${bestMargin.margin.toFixed(1)}%.` });
+      list.push({ icon: <Percent size={16} className="text-amber-600 dark:text-amber-400" />, text: `${bestMargin.name} generated the highest profit margin at ${bestMargin.margin.toFixed(1)}%.` });
     }
     const lowStockCount = inventory.filter((i) => i.status === "low_stock").length;
     if (lowStockCount > 0) {
-      list.push({ icon: <AlertTriangle size={16} className="text-orange-600" />, text: `${lowStockCount} product${lowStockCount === 1 ? " is" : "s are"} currently below minimum stock level.` });
+      list.push({ icon: <AlertTriangle size={16} className="text-orange-600 dark:text-orange-400" />, text: `${lowStockCount} product${lowStockCount === 1 ? " is" : "s are"} currently below minimum stock level.` });
     }
     const worst = [...productAgg].filter((p) => p.units > 0).sort((a, b) => a.profit - b.profit)[0];
     if (worst && worst.profit < 0) {
-      list.push({ icon: <TrendingDown size={16} className="text-red-600" />, text: `${worst.name} is operating at a loss this period (${formatCurrency(worst.profit)} profit).` });
+      list.push({ icon: <TrendingDown size={16} className="text-red-600 dark:text-red-400" />, text: `${worst.name} is operating at a loss this period (${formatCurrency(worst.profit)} profit).` });
     }
     const highVolLowMargin = matrix.points.find((p) => p.quadrant === "High Volume / Low Margin");
     if (highVolLowMargin) {
-      list.push({ icon: <Lightbulb size={16} className="text-amber-600" />, text: `${highVolLowMargin.name} generated high sales volume but relatively low profit margin — consider a price review.` });
+      list.push({ icon: <Lightbulb size={16} className="text-amber-600 dark:text-amber-400" />, text: `${highVolLowMargin.name} generated high sales volume but relatively low profit margin — consider a price review.` });
     }
     return list;
   }, [revenueChangePct, topSelling, productAgg, inventory, matrix]);
@@ -271,14 +271,14 @@ export function AnalyticsClient({
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-xl font-semibold text-slate-900">Analytics</h1>
-        <p className="text-sm text-slate-500">Business intelligence across revenue, profit, and inventory.</p>
+        <h1 className="text-xl font-semibold text-slate-900 dark:text-white">Analytics</h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400">Business intelligence across revenue, profit, and inventory.</p>
       </div>
 
       {/* Filters */}
-      <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-wrap items-end gap-3">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-wrap items-end gap-3">
         <div>
-          <label className="block text-xs font-medium text-slate-500 mb-1">Date Range</label>
+          <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Date Range</label>
           <select value={preset} onChange={(e) => setPreset(e.target.value as DatePreset)} className="input max-w-[160px]">
             <option value="today">Today</option>
             <option value="week">This Week</option>
@@ -291,38 +291,38 @@ export function AnalyticsClient({
         {preset === "custom" && (
           <>
             <div>
-              <label className="block text-xs font-medium text-slate-500 mb-1">Start</label>
+              <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Start</label>
               <input type="date" value={customStart} onChange={(e) => setCustomStart(e.target.value)} className="input" />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-500 mb-1">End</label>
+              <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">End</label>
               <input type="date" value={customEnd} onChange={(e) => setCustomEnd(e.target.value)} className="input" />
             </div>
           </>
         )}
         <div>
-          <label className="block text-xs font-medium text-slate-500 mb-1">Category</label>
+          <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Category</label>
           <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className="input max-w-[160px]">
             <option value="all">All</option>
             {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-500 mb-1">Product</label>
+          <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Product</label>
           <select value={productFilter} onChange={(e) => setProductFilter(e.target.value)} className="input max-w-[160px]">
             <option value="all">All</option>
             {products.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-500 mb-1">Customer</label>
+          <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Customer</label>
           <select value={customerFilter} onChange={(e) => setCustomerFilter(e.target.value)} className="input max-w-[160px]">
             <option value="all">All</option>
             {customers.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-500 mb-1">Group By</label>
+          <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Group By</label>
           <select value={groupBy} onChange={(e) => setGroupBy(e.target.value as GroupBy)} className="input max-w-[120px]">
             <option value="day">Day</option>
             <option value="week">Week</option>
@@ -332,7 +332,7 @@ export function AnalyticsClient({
         </div>
         <div className="flex gap-2">
           <button onClick={applyFilters} className="rounded-md bg-amber-500 text-slate-900 font-medium px-4 py-2 text-sm hover:bg-amber-400">Apply Filters</button>
-          <button onClick={resetFilters} className="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Reset</button>
+          <button onClick={resetFilters} className="rounded-md border border-slate-300 dark:border-slate-700 px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Reset</button>
         </div>
       </div>
 
@@ -349,14 +349,14 @@ export function AnalyticsClient({
       </div>
 
       {/* Business Insights */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6">
-        <h2 className="font-medium text-slate-900 mb-4">Business Insights</h2>
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6">
+        <h2 className="font-medium text-slate-900 dark:text-white mb-4">Business Insights</h2>
         {insights.length === 0 ? (
-          <p className="text-sm text-slate-400">Not enough data yet to generate insights for this period.</p>
+          <p className="text-sm text-slate-400 dark:text-slate-500">Not enough data yet to generate insights for this period.</p>
         ) : (
           <ul className="space-y-3">
             {insights.map((ins, idx) => (
-              <li key={idx} className="flex items-start gap-2 text-sm text-slate-700">
+              <li key={idx} className="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-200">
                 <span className="mt-0.5">{ins.icon}</span>
                 {ins.text}
               </li>
@@ -501,7 +501,7 @@ export function AnalyticsClient({
               <Legend />
             </ScatterChart>
           </ResponsiveContainer>
-          <p className="text-xs text-slate-400 mt-2">
+          <p className="text-xs text-slate-400 dark:text-slate-500 mt-2">
             Quadrants split at the median units sold ({formatNumber(matrix.medianUnits)}) and median margin ({matrix.medianMargin.toFixed(1)}%) for the selected period.
           </p>
         </ChartCard>
@@ -512,8 +512,8 @@ export function AnalyticsClient({
 
 function ChartCard({ title, children, full }: { title: string; children: React.ReactNode; full?: boolean }) {
   return (
-    <div className={`bg-white border border-slate-200 rounded-xl p-4 ${full ? "lg:col-span-2" : ""}`}>
-      <h3 className="text-sm font-medium text-slate-700 mb-2">{title}</h3>
+    <div className={`bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 ${full ? "lg:col-span-2" : ""}`}>
+      <h3 className="text-sm font-medium text-slate-700 dark:text-slate-200 mb-2">{title}</h3>
       {children}
     </div>
   );

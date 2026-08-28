@@ -111,8 +111,8 @@ export function SuppliersClient({
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-semibold text-slate-900">Suppliers</h1>
-          <p className="text-sm text-slate-500">Manage the vendors you purchase materials from.</p>
+          <h1 className="text-xl font-semibold text-slate-900 dark:text-white">Suppliers</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">Manage the vendors you purchase materials from.</p>
         </div>
         <button
           onClick={openAdd}
@@ -123,7 +123,7 @@ export function SuppliersClient({
       </div>
 
       <div className="relative max-w-xs">
-        <Search className="absolute left-3 top-2.5 text-slate-400" size={16} />
+        <Search className="absolute left-3 top-2.5 text-slate-400 dark:text-slate-500" size={16} />
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
@@ -133,10 +133,10 @@ export function SuppliersClient({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="bg-white border border-dashed border-slate-300 rounded-xl p-10 text-center">
-          <Building2 className="mx-auto mb-3 text-slate-400" size={32} />
-          <h2 className="font-medium text-slate-900">No suppliers yet</h2>
-          <p className="text-sm text-slate-500 mt-1 mb-4">Add your first supplier to start recording purchases.</p>
+        <div className="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-10 text-center">
+          <Building2 className="mx-auto mb-3 text-slate-400 dark:text-slate-500" size={32} />
+          <h2 className="font-medium text-slate-900 dark:text-white">No suppliers yet</h2>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-4">Add your first supplier to start recording purchases.</p>
           <button
             onClick={openAdd}
             className="inline-block rounded-md bg-amber-500 text-slate-900 font-medium px-4 py-2 text-sm hover:bg-amber-400"
@@ -145,9 +145,9 @@ export function SuppliersClient({
           </button>
         </div>
       ) : (
-        <div className="bg-white border border-slate-200 rounded-xl overflow-x-auto">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-slate-50 text-slate-500 text-xs uppercase">
+            <thead className="bg-slate-50 dark:bg-slate-950 text-slate-500 dark:text-slate-400 text-xs uppercase">
               <tr>
                 <th className="text-left px-4 py-3">Name</th>
                 <th className="text-left px-4 py-3">Company</th>
@@ -157,24 +157,24 @@ export function SuppliersClient({
                 <th className="text-right px-4 py-3">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {filtered.map((s) => {
                 const stats = purchaseStats[s.id] ?? { count: 0, total: 0 };
                 return (
-                  <tr key={s.id} className="hover:bg-slate-50">
-                    <td className="px-4 py-3 font-medium text-slate-900">{s.name}</td>
-                    <td className="px-4 py-3 text-slate-600">{s.company_name || "—"}</td>
-                    <td className="px-4 py-3 text-slate-600">
+                  <tr key={s.id} className="hover:bg-slate-50 dark:hover:bg-slate-800">
+                    <td className="px-4 py-3 font-medium text-slate-900 dark:text-white">{s.name}</td>
+                    <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{s.company_name || "—"}</td>
+                    <td className="px-4 py-3 text-slate-600 dark:text-slate-300">
                       {s.email || s.phone || "—"}
                     </td>
-                    <td className="px-4 py-3 text-slate-600">{stats.count}</td>
-                    <td className="px-4 py-3 text-slate-600">{formatCurrency(stats.total)}</td>
+                    <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{stats.count}</td>
+                    <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{formatCurrency(stats.total)}</td>
                     <td className="px-4 py-3">
                       <div className="flex justify-end gap-2">
-                        <button onClick={() => openEdit(s)} className="text-slate-400 hover:text-amber-600">
+                        <button onClick={() => openEdit(s)} className="text-slate-400 dark:text-slate-500 hover:text-amber-600 dark:hover:text-amber-400">
                           <Pencil size={16} />
                         </button>
-                        <button onClick={() => setDeleteTarget(s)} className="text-slate-400 hover:text-red-600">
+                        <button onClick={() => setDeleteTarget(s)} className="text-slate-400 dark:text-slate-500 hover:text-red-600 dark:hover:text-red-400">
                           <Trash2 size={16} />
                         </button>
                       </div>

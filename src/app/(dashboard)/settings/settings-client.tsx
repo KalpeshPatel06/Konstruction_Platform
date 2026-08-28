@@ -39,13 +39,13 @@ export function SettingsClient({ profile, email }: { profile: ProfileRow; email:
   return (
     <div className="space-y-6 max-w-2xl">
       <div>
-        <h1 className="text-xl font-semibold text-slate-900">Settings</h1>
-        <p className="text-sm text-slate-500">Manage your business profile.</p>
+        <h1 className="text-xl font-semibold text-slate-900 dark:text-white">Settings</h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400">Manage your business profile.</p>
       </div>
 
-      <div className="bg-white border border-slate-200 rounded-xl p-6">
-        <div className="flex items-center justify-between mb-6 text-sm text-slate-500">
-          <span>Account email: <strong className="text-slate-700">{email}</strong></span>
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6">
+        <div className="flex items-center justify-between mb-6 text-sm text-slate-500 dark:text-slate-400">
+          <span>Account email: <strong className="text-slate-700 dark:text-slate-200">{email}</strong></span>
           <span>Member since {formatDate(profile.created_at)}</span>
         </div>
 
