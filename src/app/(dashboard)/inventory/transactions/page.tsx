@@ -35,16 +35,16 @@ export default async function InventoryTransactionsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/inventory" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-800 mb-2">
+        <Link href="/inventory" className="inline-flex items-center gap-1 text-sm text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 mb-2">
           <ArrowLeft size={14} /> Back to Inventory
         </Link>
-        <h1 className="text-xl font-semibold text-slate-900">Inventory Transaction History</h1>
-        <p className="text-sm text-slate-500">Every stock movement — nothing is overwritten, only appended.</p>
+        <h1 className="text-xl font-semibold text-slate-900 dark:text-white">Inventory Transaction History</h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400">Every stock movement — nothing is overwritten, only appended.</p>
       </div>
 
-      <div className="bg-white border border-slate-200 rounded-xl overflow-x-auto">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-slate-50 text-slate-500 text-xs uppercase">
+          <thead className="bg-slate-50 dark:bg-slate-950 text-slate-500 dark:text-slate-400 text-xs uppercase">
             <tr>
               <th className="text-left px-4 py-3">Date</th>
               <th className="text-left px-4 py-3">Product</th>
@@ -53,26 +53,26 @@ export default async function InventoryTransactionsPage() {
               <th className="text-left px-4 py-3">Notes</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
             {((transactions as InventoryTransactionRow[] | null) ?? []).map((t) => (
-              <tr key={t.id} className="hover:bg-slate-50">
-                <td className="px-4 py-3 text-slate-600">{formatDate(t.transaction_date)}</td>
-                <td className="px-4 py-3 font-medium text-slate-900">
+              <tr key={t.id} className="hover:bg-slate-50 dark:hover:bg-slate-800">
+                <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{formatDate(t.transaction_date)}</td>
+                <td className="px-4 py-3 font-medium text-slate-900 dark:text-white">
                   {productMap.get(t.product_id)?.name ?? "Unknown product"}
                 </td>
                 <td className="px-4 py-3">
                   <Badge variant={TYPE_VARIANT[t.transaction_type] ?? "default"}>{t.transaction_type}</Badge>
                 </td>
-                <td className={`px-4 py-3 font-medium ${Number(t.quantity) < 0 ? "text-red-600" : "text-green-600"}`}>
+                <td className={`px-4 py-3 font-medium ${Number(t.quantity) < 0 ? "text-red-600 dark:text-red-400" : "text-green-600 dark:text-green-400"}`}>
                   {Number(t.quantity) > 0 ? "+" : ""}
                   {formatNumber(Number(t.quantity))}
                 </td>
-                <td className="px-4 py-3 text-slate-500">{t.notes || "—"}</td>
+                <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{t.notes || "—"}</td>
               </tr>
             ))}
             {((transactions as InventoryTransactionRow[] | null) ?? []).length === 0 && (
               <tr>
-                <td colSpan={5} className="px-4 py-10 text-center text-slate-400">
+                <td colSpan={5} className="px-4 py-10 text-center text-slate-400 dark:text-slate-500">
                   No inventory transactions yet.
                 </td>
               </tr>

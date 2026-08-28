@@ -52,20 +52,20 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-xl font-semibold text-slate-900">
+        <h1 className="text-xl font-semibold text-slate-900 dark:text-white">
           Welcome back, {profile.business_name}
         </h1>
-        <p className="text-sm text-slate-500">Here&apos;s how your business is doing this month.</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">Here&apos;s how your business is doing this month.</p>
       </div>
 
       {!hasAnyProducts ? (
-        <div className="bg-white border border-dashed border-slate-300 rounded-xl p-10 text-center">
-          <Boxes className="mx-auto mb-3 text-slate-400" size={32} />
-          <h2 className="font-medium text-slate-900">No products yet</h2>
-          <p className="text-sm text-slate-500 mt-1 mb-4">
+        <div className="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-10 text-center">
+          <Boxes className="mx-auto mb-3 text-slate-400 dark:text-slate-500" size={32} />
+          <h2 className="font-medium text-slate-900 dark:text-white">No products yet</h2>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-4">
             Add your first construction material to start tracking inventory.
           </p>
-          <a
+          
             href="/products"
             className="inline-block rounded-md bg-amber-500 text-slate-900 font-medium px-4 py-2 text-sm hover:bg-amber-400"
           >

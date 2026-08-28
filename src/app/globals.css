@@ -1,8 +1,20 @@
 @import "tailwindcss";
 
+/* Tailwind v4 defaults dark: to the OS-level prefers-color-scheme media query.
+   This line switches it to "class strategy" instead, so dark: utilities only
+   activate when a `.dark` class is present on an ancestor (normally <html>) —
+   that's what lets a manual light/dark toggle button control the theme
+   instead of only following system settings. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+}
+
+.dark {
+  --background: #0f172a;
+  --foreground: #f1f5f9;
 }
 
 @theme inline {
@@ -25,6 +37,7 @@ body {
   font-size: 0.875rem;
   outline: none;
   background: white;
+  color: #0f172a;
 }
 
 .input:focus {
@@ -32,6 +45,27 @@ body {
   border-color: #f59e0b;
 }
 
+/* .input sets padding as a shorthand, which resets padding-left even when a
+   Tailwind pl-* utility is also applied on the same element (same specificity,
+   .input comes later in the cascade). This compound-class rule has higher
+   specificity, so it wins and the icon gets its space back. */
 .input.pl-9 {
   padding-left: 2.25rem;
+}
+
+/* .input is a plain CSS class (not a Tailwind utility), so it needs its own
+   dark-mode override rather than a dark: variant. */
+.dark .input {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+.dark .input::placeholder {
+  color: #94a3b8;
+}
+
+.dark .input:focus {
+  box-shadow: 0 0 0 2px #f59e0b;
+  border-color: #f59e0b;
 }

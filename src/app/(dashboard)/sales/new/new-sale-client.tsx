@@ -98,14 +98,14 @@ export function NewSaleClient({ products, customers }: { products: ProductRow[];
   return (
     <div className="space-y-6 max-w-3xl">
       <div>
-        <Link href="/sales" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-800 mb-2">
+        <Link href="/sales" className="inline-flex items-center gap-1 text-sm text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 mb-2">
           <ArrowLeft size={14} /> Back to Sales
         </Link>
-        <h1 className="text-xl font-semibold text-slate-900">New Sale</h1>
+        <h1 className="text-xl font-semibold text-slate-900 dark:text-white">New Sale</h1>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="bg-white border border-slate-200 rounded-xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-medium mb-1">Customer</label>
             <select value={customerId} onChange={(e) => setCustomerId(e.target.value)} className="input">
@@ -121,10 +121,10 @@ export function NewSaleClient({ products, customers }: { products: ProductRow[];
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-6">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-medium text-slate-900">Items</h2>
-            <button type="button" onClick={addItem} className="flex items-center gap-1 text-sm text-amber-600 font-medium hover:underline">
+            <h2 className="font-medium text-slate-900 dark:text-white">Items</h2>
+            <button type="button" onClick={addItem} className="flex items-center gap-1 text-sm text-amber-600 dark:text-amber-400 font-medium hover:underline">
               <Plus size={14} /> Add item
             </button>
           </div>
@@ -163,13 +163,13 @@ export function NewSaleClient({ products, customers }: { products: ProductRow[];
                     value={item.unit_price}
                     onChange={(e) => updateItem(idx, { unit_price: e.target.value })}
                   />
-                  <div className="col-span-1 text-xs text-slate-500 pt-2.5 text-right">
+                  <div className="col-span-1 text-xs text-slate-500 dark:text-slate-400 pt-2.5 text-right">
                     {product ? formatCurrency((Number(item.quantity) || 0) * (Number(item.unit_price) || 0)) : ""}
                   </div>
                   <button
                     type="button"
                     onClick={() => removeItem(idx)}
-                    className="col-span-1 text-slate-400 hover:text-red-600 pt-2"
+                    className="col-span-1 text-slate-400 dark:text-slate-500 hover:text-red-600 dark:hover:text-red-400 pt-2"
                   >
                     <Trash2 size={16} />
                   </button>
@@ -179,7 +179,7 @@ export function NewSaleClient({ products, customers }: { products: ProductRow[];
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div className="space-y-3">
             <div>
               <label className="block text-sm font-medium mb-1">Discount ($)</label>
@@ -215,7 +215,7 @@ export function NewSaleClient({ products, customers }: { products: ProductRow[];
 
 function Row({ label, value, bold }: { label: string; value: string; bold?: boolean }) {
   return (
-    <div className={`flex justify-between ${bold ? "font-semibold text-slate-900" : "text-slate-600"}`}>
+    <div className={`flex justify-between ${bold ? "font-semibold text-slate-900 dark:text-white" : "text-slate-600 dark:text-slate-300"}`}>
       <span>{label}</span>
       <span>{value}</span>
     </div>

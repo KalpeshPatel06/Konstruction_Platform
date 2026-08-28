@@ -60,14 +60,14 @@ export default function OnboardingPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4 py-10">
+    <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 px-4 py-10">
       <div className="w-full max-w-lg">
         <div className="flex justify-center mb-8">
           <Logo size="lg" />
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm">
           <h1 className="text-lg font-semibold mb-1">Set up your business</h1>
-          <p className="text-sm text-slate-500 mb-6">
+          <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">
             This information appears on your dashboard and reports.
           </p>
 
@@ -148,7 +148,7 @@ function Field({
   return (
     <div className={span2 ? "sm:col-span-2" : ""}>
       <label className="block text-sm font-medium mb-1">
-        {label} {required && <span className="text-amber-600">*</span>}
+        {label} {required && <span className="text-amber-600 dark:text-amber-400">*</span>}
       </label>
       {children}
     </div>

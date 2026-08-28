@@ -89,35 +89,35 @@ export function InventoryClient({
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-semibold text-slate-900">Inventory</h1>
-          <p className="text-sm text-slate-500">Live stock levels across all products.</p>
+          <h1 className="text-xl font-semibold text-slate-900 dark:text-white">Inventory</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">Live stock levels across all products.</p>
         </div>
         <Link
           href="/inventory/transactions"
-          className="flex items-center gap-2 rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          className="flex items-center gap-2 rounded-md border border-slate-300 dark:border-slate-700 px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
         >
           <History size={16} /> Transaction History
         </Link>
       </div>
 
       <div className="grid grid-cols-3 gap-4">
-        <div className="bg-white border border-slate-200 rounded-xl p-4">
-          <div className="text-xs text-slate-500 mb-1">Inventory Value</div>
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+          <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">Inventory Value</div>
           <div className="text-xl font-semibold">{formatCurrency(totalValue)}</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-4">
-          <div className="text-xs text-slate-500 mb-1">Low Stock</div>
-          <div className="text-xl font-semibold text-orange-600">{lowCount}</div>
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+          <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">Low Stock</div>
+          <div className="text-xl font-semibold text-orange-600 dark:text-orange-400">{lowCount}</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-4">
-          <div className="text-xs text-slate-500 mb-1">Out of Stock</div>
-          <div className="text-xl font-semibold text-red-600">{outCount}</div>
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+          <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">Out of Stock</div>
+          <div className="text-xl font-semibold text-red-600 dark:text-red-400">{outCount}</div>
         </div>
       </div>
 
       <div className="flex flex-wrap gap-3">
         <div className="relative max-w-xs flex-1 min-w-[200px]">
-          <Search className="absolute left-3 top-2.5 text-slate-400" size={16} />
+          <Search className="absolute left-3 top-2.5 text-slate-400 dark:text-slate-500" size={16} />
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search product or SKU…" className="input pl-9" />
         </div>
         <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="input max-w-[160px]">
@@ -135,15 +135,15 @@ export function InventoryClient({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="bg-white border border-dashed border-slate-300 rounded-xl p-10 text-center">
-          <Boxes className="mx-auto mb-3 text-slate-400" size={32} />
-          <h2 className="font-medium text-slate-900">No inventory to show</h2>
-          <p className="text-sm text-slate-500 mt-1">Add products first, then track stock here.</p>
+        <div className="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-10 text-center">
+          <Boxes className="mx-auto mb-3 text-slate-400 dark:text-slate-500" size={32} />
+          <h2 className="font-medium text-slate-900 dark:text-white">No inventory to show</h2>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Add products first, then track stock here.</p>
         </div>
       ) : (
-        <div className="bg-white border border-slate-200 rounded-xl overflow-x-auto">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-slate-50 text-slate-500 text-xs uppercase">
+            <thead className="bg-slate-50 dark:bg-slate-950 text-slate-500 dark:text-slate-400 text-xs uppercase">
               <tr>
                 <th className="text-left px-4 py-3">Product</th>
                 <th className="text-left px-4 py-3">SKU</th>
@@ -155,15 +155,15 @@ export function InventoryClient({
                 <th className="text-right px-4 py-3">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {filtered.map((i) => (
-                <tr key={i.product_id} className="hover:bg-slate-50">
-                  <td className="px-4 py-3 font-medium text-slate-900">{i.name}</td>
-                  <td className="px-4 py-3 text-slate-500 font-mono text-xs">{i.sku}</td>
-                  <td className="px-4 py-3 text-slate-600">{categoryName(i.category_id)}</td>
-                  <td className="px-4 py-3 text-slate-600">{i.current_stock} {i.unit}</td>
-                  <td className="px-4 py-3 text-slate-600">{i.minimum_stock} {i.unit}</td>
-                  <td className="px-4 py-3 text-slate-600">{formatCurrency(i.inventory_value)}</td>
+                <tr key={i.product_id} className="hover:bg-slate-50 dark:hover:bg-slate-800">
+                  <td className="px-4 py-3 font-medium text-slate-900 dark:text-white">{i.name}</td>
+                  <td className="px-4 py-3 text-slate-500 dark:text-slate-400 font-mono text-xs">{i.sku}</td>
+                  <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{categoryName(i.category_id)}</td>
+                  <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{i.current_stock} {i.unit}</td>
+                  <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{i.minimum_stock} {i.unit}</td>
+                  <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{formatCurrency(i.inventory_value)}</td>
                   <td className="px-4 py-3">
                     <Badge variant={STATUS_LABEL[i.status].variant}>{STATUS_LABEL[i.status].label}</Badge>
                   </td>
@@ -171,7 +171,7 @@ export function InventoryClient({
                     <div className="flex justify-end">
                       <button
                         onClick={() => setAdjustTarget(i)}
-                        className="flex items-center gap-1 text-slate-500 hover:text-amber-600 text-xs font-medium"
+                        className="flex items-center gap-1 text-slate-500 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 text-xs font-medium"
                       >
                         <SlidersHorizontal size={14} /> Adjust
                       </button>
@@ -186,7 +186,7 @@ export function InventoryClient({
 
       <Modal open={!!adjustTarget} onClose={() => setAdjustTarget(null)} title={`Adjust Stock — ${adjustTarget?.name ?? ""}`}>
         <form onSubmit={handleAdjust} className="space-y-4">
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Current stock: <strong>{adjustTarget?.current_stock} {adjustTarget?.unit}</strong>
           </p>
           <div>
