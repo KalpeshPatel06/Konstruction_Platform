@@ -65,12 +65,12 @@ export default async function DashboardPage() {
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-4">
             Add your first construction material to start tracking inventory.
           </p>
-          
+          <a
             href="/products"
             className="inline-block rounded-md bg-amber-500 text-slate-900 font-medium px-4 py-2 text-sm hover:bg-amber-400"
-          
+          >
             Add a product
-          
+          </a>
         </div>
       ) : (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
