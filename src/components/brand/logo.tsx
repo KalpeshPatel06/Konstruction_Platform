@@ -33,7 +33,7 @@ export function Logo({ className, iconOnly = false, size = "md" }: LogoProps) {
         <HardHat size={s.icon} strokeWidth={2.25} />
       </div>
       {!iconOnly && (
-        <span className={cn("font-semibold tracking-tight text-slate-900 dark:text-black", s.text)}>
+        <span className={cn("font-semibold tracking-tight text-slate-900 dark:text-white", s.text)}>
           <span className="text-amber-500 font-extrabold">K</span>
           onstruction{" "}
           <span className="text-amber-500 font-extrabold">P</span>
